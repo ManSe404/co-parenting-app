@@ -81,9 +81,8 @@ The options the plan and the code weighed, and why they lost:
 - Open: which host serves the owner's copy. Not GitHub Pages (taken down on 2026-12-10); the plan chose Cloudflare
   Pages, so that the app does not share the `github.io` origin and the sign-in kept in the browser with the owner's
   other sites ([roadmap.md](../roadmap.md#open), [architecture/overview.md](../architecture/overview.md#open)).
-- The decisions whose reasons the plan records are also written down as ADRs in [adr/](../adr/): Supabase as the
-  backend, the consent rules in the database, the family space and the invitation, e-mail as the login name, public
-  code with a private copy, and the record edited directly with a log.
+- The rules that follow from these choices, which anyone working on the code must keep, are in
+  [AGENTS.md](../../AGENTS.md).
 
 ## For whom
 

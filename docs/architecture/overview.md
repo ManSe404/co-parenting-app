@@ -4,7 +4,8 @@
 
 Two parents use the app in a browser, on a phone or a computer. The app is a static site: the browser talks
 straight to a Supabase project, which holds the accounts, the data, the files and the rules. An Edge Function in
-the same project, called on a schedule, sends e-mail through Resend. The app has no server of its own.
+the same project, called on a schedule, sends e-mail through Resend. The app has no server of its own. It relies on
+Supabase's Auth, Storage, Realtime and Vault, so moving to another backend means rewriting those parts.
 
 Diagrams: [context](../diagrams/context.md) and [containers](../diagrams/container.md).
 
@@ -33,9 +34,8 @@ Diagrams: [context](../diagrams/context.md) and [containers](../diagrams/contain
 
 The full map of the code: [reference/codebase.md](../reference/codebase.md). The three parts that are deployed
 separately, the site, the database and the sender, each have a page under
-[reference/services/](../reference/services/site.md). The decisions behind this shape are in [adr/](../adr/):
-Supabase as the backend ([0001](../adr/0001-supabase-as-the-backend.md)) and the consent rules in the database
-([0002](../adr/0002-consent-rules-in-the-database.md)).
+[reference/services/](../reference/services/site.md). The rules this shape must keep are in
+[AGENTS.md](../../AGENTS.md).
 
 ## Two modes
 
@@ -100,6 +100,8 @@ errors: [crosscutting.md](crosscutting.md).
   option for forks only. The plan chooses Cloudflare Pages, so that the app does not share the `github.io` origin,
   and the sign-in kept in the browser, with the owner's other GitHub Pages sites; whether that copy is set up is not
   recorded in this repository.
+- **The rules live twice.** Each rule is in a pure TypeScript module in `src/lib/`, for the demo and the screens,
+  and in the database, which enforces it. Nothing checks automatically that the two copies agree.
 - **Reading everything on each refresh.** Supabase returns at most 1000 rows per request (`max_rows` in
   `supabase/config.toml`), so the data source reads in pages and nothing is cut off. Every refresh, including each
   one a live update triggers, still reads every row of every table, so the load grows with the family's history.
