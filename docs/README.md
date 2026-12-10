@@ -22,7 +22,7 @@ Read in this order:
 | 13 | [roadmap.md](roadmap.md) | phases and their status, what is not built, structural work in priority order, where the plan and the code differ, the plan's data, tests and decisions | current | 2026-11-22 |
 | 14 | [architecture/overview.md](architecture/overview.md) | how it is built: context, building blocks, flows, data, deployment | current | 2026-11-16 |
 | 15 | [architecture/crosscutting.md](architecture/crosscutting.md) | security, privacy, errors, observability | current | 2026-11-16 |
-| 16 | [adr/](#decisions) | the decisions whose reasons are recorded, one per file | current | 2026-11-16 |
+| 16 | [adr/README.md](adr/README.md) | why there are no decision records, and where the rules are kept | current | 2026-12-10 |
 | 17 | [diagrams/context.md](diagrams/context.md) | who uses it and which outside systems it talks to | current | 2026-11-16 |
 | 18 | [diagrams/container.md](diagrams/container.md) | the parts that run and how they talk | current | 2026-11-16 |
 | 19 | [diagrams/proposal-flow.md](diagrams/proposal-flow.md) | a calendar proposal from one parent to the other | current | 2026-11-16 |
@@ -37,24 +37,16 @@ Read in this order:
 | 28 | [guides/development.md](guides/development.md) | checks, how the code is organised, conventions | current | 2026-11-22 |
 | 29 | [operations/deployment.md](operations/deployment.md) | deploying your own copy and checking it | current | 2026-11-16 |
 
-## Decisions
+## Rules and open decisions
 
-| ADR | Decision | Status |
-|---|---|---|
-| [0001](adr/0001-supabase-as-the-backend.md) | Supabase as the backend, with no server of our own | accepted |
-| [0002](adr/0002-consent-rules-in-the-database.md) | the consent rules are enforced by the database | accepted |
-| [0003](adr/0003-family-space-and-invitation.md) | a family space and an invitation instead of a list of allowed e-mails | accepted |
-| [0004](adr/0004-email-is-the-login-name.md) | sign-in with e-mail and password; the e-mail is the login name | accepted |
-| [0005](adr/0005-public-code-private-copy.md) | public code under MIT, with a private hosted copy | accepted |
-| [0006](adr/0006-record-edited-directly-with-a-log.md) | the record is edited directly, with a change log | accepted |
-
-Open decisions are under "Open" in [roadmap.md](roadmap.md#open) and
-[architecture/overview.md](architecture/overview.md#open).
+The rules anyone working on the code must keep are in [AGENTS.md](../AGENTS.md). Open decisions are under "Open" in
+[roadmap.md](roadmap.md#open) and [architecture/overview.md](architecture/overview.md#open).
 
 Next to the code, in Serbian: [supabase/README.md](../supabase/README.md) (the database folder) and
 [supabase/functions/obavestenja/README.md](../supabase/functions/obavestenja/README.md) (setting up the sender).
 
 **Layout.** product/ holds the why and the what, design/ the screens, roadmap.md the phases, architecture/ how it
-is built, adr/ the decisions, diagrams/ the Mermaid diagrams, reference/ what exists (with services/ for the three
-parts deployed separately), guides/ how to work on it and operations/ how to run a copy. Some documents end with the
-original plan text, translated from Serbian. A change updates the documents it makes wrong in the same commit.
+is built, adr/ a note that there are no decision records, diagrams/ the Mermaid diagrams, reference/ what exists
+(with services/ for the three parts deployed separately), guides/ how to work on it and operations/ how to run a
+copy. Some documents end with the original plan text, translated from Serbian. A change updates the documents it
+makes wrong in the same commit.

@@ -20,6 +20,7 @@ comments are in English.
 | `.github/workflows/pages.yml` | the optional GitHub Pages deploy |
 | `docs/` | these documents |
 | `README.md`, `LICENSE` | the introduction; the MIT licence |
+| `AGENTS.md`, `CLAUDE.md` | the rules anyone working on the code must keep; `CLAUDE.md` only points to `AGENTS.md` |
 | `.gitignore` | keeps `node_modules/`, `dist/`, `.astro/` and `.env` files (all but `.env.example`) out of git |
 
 Three parts are deployed separately: the site (`src/`, built to `dist/`), the database (`supabase/migrations/`) and
