@@ -78,9 +78,9 @@ The options the plan and the code weighed, and why they lost:
 | A list of two allowed e-mail addresses | Replaced by a family space and an invitation link: the other parent's e-mail is not needed in advance, and one copy can serve other families, each in its own space. | [roadmap.md, sections 6 and 9](../roadmap.md#9-decisions) |
 | Consent for every change to the record as well | The record is a shared notebook, not a decision. Either parent edits it directly, and a database trigger logs who changed what, with the old and the new value. | [features/record.md](features/record.md) |
 
-- Open: which host serves the owner's copy. The plan chose Cloudflare Pages, so that the app does not share the
-  `github.io` origin and the sign-in kept in the browser with the owner's other sites; the workflow and the README
-  use GitHub Pages ([roadmap.md](../roadmap.md#open), [architecture/overview.md](../architecture/overview.md#open)).
+- Open: which host serves the owner's copy. Not GitHub Pages (taken down on 2026-12-10); the plan chose Cloudflare
+  Pages, so that the app does not share the `github.io` origin and the sign-in kept in the browser with the owner's
+  other sites ([roadmap.md](../roadmap.md#open), [architecture/overview.md](../architecture/overview.md#open)).
 - The decisions whose reasons the plan records are also written down as ADRs in [adr/](../adr/): Supabase as the
   backend, the consent rules in the database, the family space and the invitation, e-mail as the login name, public
   code with a private copy, and the record edited directly with a log.
