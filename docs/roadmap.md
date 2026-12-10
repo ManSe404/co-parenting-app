@@ -60,9 +60,9 @@ In priority order. Each item names what goes wrong today.
   fixed list (a check on `stavka.oblast`, and `src/lib/osnova.ts`), and an edit of an item is a thread entry of
   kind `izmenjeno` in `unos`.
 - **Hosting.** Section 6 chooses Cloudflare Pages for the owner's copy, so it does not share the `github.io` origin
-  with the owner's other sites; decision 6 in section 9 still says GitHub Pages. The workflow
-  `.github/workflows/pages.yml` falls back to the owner's Supabase project when it runs in the owner's repository,
-  and the README links the demo on GitHub Pages. See [architecture/overview.md](architecture/overview.md#open).
+  with the owner's other sites; decision 6 in section 9 still says GitHub Pages. The owner's copy on GitHub Pages
+  was taken down on 2026-12-10 and the workflow no longer falls back to the owner's Supabase project; it is an
+  option for forks only. See [architecture/overview.md](architecture/overview.md#open).
 - **The child's name.** Section 4 greets with the child's name. The decision in section 9 removed the name
   everywhere, and the code follows the decision.
 - **Activities.** Section 6 lists "Later: `dogadjaj` (appointments)". Activities are built (table `dogadjaj`).

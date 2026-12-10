@@ -10,8 +10,9 @@ interface is in Serbian (Latin script).
 It is for the two parents of one child, and for anyone who wants to run their own copy for their family on a free
 Supabase project.
 
-**Try it without an account:** https://manse404.github.io/co-parenting-app/?demo=1. The demo runs on example data
-in your browser; the Tata / Mama switcher at the top lets you play both parents.
+**Try it without an account:** run it locally (below); without a Supabase project it opens the demo, which runs on
+example data in your browser (`?demo=1` turns it on in a connected copy too). The Tata / Mama switcher at the top
+lets you play both parents. The author's copy is not published on GitHub Pages.
 
 ## Run it in five minutes
 

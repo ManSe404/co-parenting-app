@@ -95,10 +95,11 @@ errors: [crosscutting.md](crosscutting.md).
 
 ## Open
 
-- **Which host serves the owner's copy.** The plan chooses Cloudflare Pages, so that the app does not share the
-  `github.io` origin, and the sign-in kept in the browser, with the owner's other GitHub Pages sites. The workflow
-  `.github/workflows/pages.yml`, however, falls back to the owner's Supabase project when it runs in the owner's
-  repository, and the README links the demo on GitHub Pages. Which one is meant is not decided in the code.
+- **Which host serves the owner's copy.** Not GitHub Pages: the owner took the site down on 2026-12-10, and the
+  workflow `.github/workflows/pages.yml` no longer falls back to the owner's Supabase project, so it stays an
+  option for forks only. The plan chooses Cloudflare Pages, so that the app does not share the `github.io` origin,
+  and the sign-in kept in the browser, with the owner's other GitHub Pages sites; whether that copy is set up is not
+  recorded in this repository.
 - **Reading everything on each refresh.** Supabase returns at most 1000 rows per request (`max_rows` in
   `supabase/config.toml`), so the data source reads in pages and nothing is cut off. Every refresh, including each
   one a live update triggers, still reads every row of every table, so the load grows with the family's history.

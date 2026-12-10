@@ -32,11 +32,10 @@ jobs:
       - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6
         env:
           BASE_PATH: /${{ github.event.repository.name }}
-          # The author's copy talks to its own Supabase project (both values are
-          # public by design: they end up in the site anyway). Forks use their
-          # own repository variables, or get the demo without them.
-          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL || (github.repository == 'ManSe404/co-parenting-app' && 'https://azhapzvfhgbaibihnwie.supabase.co' || '') }}
-          PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY || (github.repository == 'ManSe404/co-parenting-app' && 'sb_publishable_4onxBdkCWzoUD2Bb98vQhg_XaW2fqZT' || '') }}
+          # The copy talks to the Supabase project in the repository variables;
+          # without them the published site is the demo only.
+          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
 
   deploy:
     if: ${{ vars.OBJAVI_PAGES == 'da' }}
