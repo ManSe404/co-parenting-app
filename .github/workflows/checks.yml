@@ -44,6 +44,10 @@ jobs:
       - name: Build (the demo)
         run: npm run build
 
+      # docs/index.html is drawn from docs/: fail when a header is wrong or the page is stale.
+      - name: Project notebook (make docs-check)
+        run: make docs-check
+
       # The runner image has google-chrome. The smoke test waits for fixed times between
       # steps; preview serves the static build, so pages answer at once.
       - name: Smoke test of the demo

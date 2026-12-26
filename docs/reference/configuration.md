@@ -1,8 +1,8 @@
 # Configuration
 
 Every setting by name, where it is set and what reads it. No value belongs in the repository except the ones
-that are public by design, and even those are set per copy. The repository has no `.env.example`; the build
-needs only the two public settings.
+that are public by design, and even those are set per copy. `.env.example` lists the two public settings the
+build needs, and `supabase/.env.example` what the local Supabase reads; both hold placeholders only.
 
 ## Build of the site
 

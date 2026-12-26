@@ -28,10 +28,15 @@ Supabase project. Start at [docs/README.md](docs/README.md); how to work on the 
   trigger, never by the app, and a notification e-mail names the changed field, never its value.
 - The e-mail is the login name: no separate username and no e-mail-link (passwordless) sign-in.
 - Migrations are never edited once applied; a change is a new migration with a pgTAP test. Run
-  `npm run test:baza` before merging one, because a merge to `main` applies it to the hosted project.
+  `npm run test:baza` before merging one, because a merge to `main` applies it to the hosted project; after one,
+  run `npm run types:baza` and commit `src/lib/generated/database.types.ts`, which is generated and never edited.
+- Screens, layouts and pages never call the Supabase client (`supabase()`): only the modules in `src/lib/` do
+  (`src/lib/struktura.test.ts`).
 - A change updates the documents it makes wrong in the same commit.
 
 ## Checks
 
-CI runs `npm test`, `npm run check`, `npm run build` and `npm run smoke` against the built demo on every pull
-request; the job `checks` is required before a merge.
+CI runs `npm test`, `npm run check`, `npm run build`, `npm run smoke` against the built demo, and, on a fresh
+local Supabase, every migration, `npm run test:baza` and `npm run types:baza:check`, on every pull request; the job
+`checks` is required before a merge. The same verbs as `make` targets: `make help`. After a change under `docs/`
+run `make docs`: it redraws the notebook `docs/index.html`, which is never edited by hand.
