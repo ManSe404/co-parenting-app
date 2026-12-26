@@ -58,6 +58,8 @@
 
   // Keep the URL in sync so a filtered view can be bookmarked or shared.
   $effect(() => {
+    // Built, read and dropped inside this effect: nothing reacts to it.
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const par = new URLSearchParams();
     if (prikaz !== 'tabla') par.set('prikaz', prikaz);
     if (prikaz !== 'istorija') {

@@ -48,7 +48,7 @@ export function sazetakRasporeda(r: UlazRasporeda | null): string {
 
 /** CSV as exported by Excel in Serbian (";") or English (","), or tab-separated. */
 export function parsirajCsv(tekst: string): string[][] {
-  const t = tekst.replace(/^﻿/, '');
+  const t = tekst.replace(/^\uFEFF/, '');
   // Guess the separator from the first line that has something in it.
   const prviRed = t.split(/\r?\n/).find((l) => l.trim()) ?? '';
   const sep = [';', '\t', ','].reduce((a, b) => (prviRed.split(b).length > prviRed.split(a).length ? b : a), ',');

@@ -54,7 +54,7 @@
     }
     const d = p.dogadjaj;
     const trajanje = d.ceoDan ? '' : ` ${d.od}–${d.do}`;
-    let novo = '';
+    let novo: string;
     try {
       const ulaz = pomeriDogadjaj(d, p.saDatum, p.naDatum, p.naOdMin, svakiPut || !ponavlja);
       novo = ulaz.dogadjaj ? opisDogadjaja(podaci, ulaz.dogadjaj) : '';

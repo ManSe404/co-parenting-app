@@ -62,6 +62,8 @@
   let starost = $derived(rodjen ? godine(rodjen.vrednost, sada) : null);
   let odeljenje = $derived(podaci?.karton.find((u) => u.grupa === 'skola' && u.naziv === 'Razred i odeljenje'));
   let poGrupi = $derived.by(() => {
+    // Filled here and never changed after it is returned: the derived value is the reactive one.
+    // eslint-disable-next-line svelte/prefer-svelte-reactivity
     const m = new Map<GrupaKartona, UnosKartona[]>();
     for (const g of GRUPE) m.set(g.kljuc, []);
     for (const u of podaci?.karton ?? []) m.get(u.grupa)?.push(u);

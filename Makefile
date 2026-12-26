@@ -13,10 +13,10 @@ install: ## Install dependencies, exactly as locked.
 dev: ## Run the demo on port 8040.
 	npm run dev
 
-lint: ## Static checks (astro check, svelte-check, no warnings); no separate linter is configured.
+lint: ## ESLint with the Svelte and Astro plugins (eslint.config.js).
 	npm run lint
 
-typecheck: ## The same static checks: they are the type check.
+typecheck: ## Types and compiler warnings (astro check, svelte-check, no warnings).
 	npm run check
 
 test: ## The app's rules (Vitest).
@@ -53,4 +53,4 @@ docs-check: $(DOCS_PAGE)/shared/docs_page.py ## Fail on a notebook error, or whe
 	python3 $(DOCS_PAGE)/shared/docs_page.py check .
 	python3 $(DOCS_PAGE)/shared/docs_page.py . --check
 
-check: lint test build docs-check ## What must pass before work is done; CI adds the smoke test and test-db.
+check: lint typecheck test build docs-check ## What must pass before work is done; CI adds the smoke test and test-db.

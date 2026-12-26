@@ -51,7 +51,7 @@
       bind:value={kod}
       inputmode="numeric"
       autocomplete="one-time-code"
-      pattern="[0-9 ]{'{'}6,7{'}'}"
+      pattern="[0-9 ]&#123;6,7&#125;"
       maxlength="7"
       placeholder="123 456"
       aria-label="Šestocifreni kod"
