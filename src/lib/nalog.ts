@@ -55,6 +55,13 @@ function adresa(p: string): string {
 // Sign-in
 // ---------------------------------------------------------------------------
 
+/** True when this browser holds a session, also one just picked up from the address
+ * (back from Google or from the confirmation e-mail). */
+export async function imaSesiju(): Promise<boolean> {
+  const { data } = await supabase().auth.getSession();
+  return Boolean(data.session);
+}
+
 export async function prijavaLozinkom(email: string, lozinka: string): Promise<void> {
   const { error } = await supabase().auth.signInWithPassword({ email: email.trim(), password: lozinka });
   if (error) throw new Error(poruka(error));
