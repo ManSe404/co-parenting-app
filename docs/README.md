@@ -39,10 +39,10 @@ Read in this order:
 | 18 | [diagrams/container.md](diagrams/container.md) | the parts that run and how they talk | current | 2026-11-16 |
 | 19 | [diagrams/proposal-flow.md](diagrams/proposal-flow.md) | a calendar proposal from one parent to the other | current | 2026-11-16 |
 | 20 | [diagrams/notification-flow.md](diagrams/notification-flow.md) | a change becoming an e-mail | current | 2026-11-16 |
-| 21 | [reference/codebase.md](reference/codebase.md) | the map of the code | current | 2026-11-22 |
-| 22 | [reference/services/site.md](reference/services/site.md) | the static site: what it does, how to run it, its contracts | current | 2026-11-22 |
-| 23 | [reference/services/database.md](reference/services/database.md) | the Supabase schema and rules: running, testing, deploying, contracts | current | 2026-11-16 |
-| 24 | [reference/services/obavestenja.md](reference/services/obavestenja.md) | the Edge Function that sends e-mail: request, answers, secrets | current | 2026-11-16 |
+| 21 | [reference/codebase.md](reference/codebase.md) | the map of the code | current | 2026-12-26 |
+| 22 | [architecture/components/site.md](architecture/components/site.md) | the static site: what it does, how to run it, its contracts | current | 2026-12-26 |
+| 23 | [architecture/components/database.md](architecture/components/database.md) | the Supabase schema and rules: running, testing, deploying, contracts | current | 2026-12-26 |
+| 24 | [architecture/components/sender.md](architecture/components/sender.md) | the Edge Function that sends e-mail: request, answers, secrets | current | 2026-12-26 |
 | 25 | [reference/data-model.md](reference/data-model.md) | tables, functions, triggers, storage, Realtime, schedules | current | 2026-11-16 |
 | 26 | [reference/configuration.md](reference/configuration.md) | every setting by name and where it is set | current | 2026-12-26 |
 | 27 | [guides/setup.md](guides/setup.md) | running the demo and the local database | current | 2026-11-16 |
@@ -69,7 +69,7 @@ Next to the code, in Serbian: [supabase/README.md](../supabase/README.md) (the d
 [supabase/functions/obavestenja/README.md](../supabase/functions/obavestenja/README.md) (setting up the sender).
 
 **Layout.** product/ holds the why and the what, design/ the screens, roadmap.md the phases, architecture/ how it
-is built, adr/ a note that there are no decision records, diagrams/ the Mermaid diagrams, reference/ what exists
-(with services/ for the three parts deployed separately), guides/ how to work on it and operations/ how to run a
+is built, adr/ a note that there are no decision records, diagrams/ the Mermaid diagrams, reference/ what exists,
+architecture/components/ one file per part (the three deployed separately among them), guides/ how to work on it and operations/ how to run a
 copy. Some documents end with the original plan text, translated from Serbian. A change updates the documents it
 makes wrong in the same commit.

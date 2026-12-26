@@ -1,7 +1,8 @@
 # Testing
 
-Four layers, all without a hosted project or a secret:
+Five layers, all without a hosted project or a secret:
 
+- `npm run lint`: ESLint with the Svelte and Astro plugins.
 - `npm test`: the rules in `src/lib/` (Vitest).
 - `npm run check`: astro check and svelte-check, failing on any warning.
 - `npm run smoke`: the demo flow in headless Chrome against a running build.

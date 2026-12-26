@@ -23,7 +23,7 @@ Diagrams: [context](../diagrams/context.md) and [containers](../diagrams/contain
 | Block | What it does | Where |
 |---|---|---|
 | Pages | one static Astro page per screen; each mounts one Svelte screen in the browser | `src/pages/`, `src/layouts/` |
-| Screens | Svelte 5 components | `src/components/` |
+| Screens | Svelte 5 components, one folder per feature | `src/components/` |
 | Rules | pure TypeScript rules for items, calendar, activities, record, documents and profiles, unit-tested; the database repeats them | `src/lib/domen.ts`, `kalendar.ts`, `dogadjaji.ts`, `karton.ts`, `dokumenti.ts`, `profil.ts` |
 | Data source | one interface (`Izvor`) with two implementations: demo data in the browser, or the database | `src/lib/izvor.ts`, `src/lib/mock/`, `src/lib/izvor-supabase.ts`, `dokumenti-izvor.ts`, `profil-izvor.ts` |
 | Accounts | sign-in, MFA, family space and invitation; the guard that sends a visitor to the right screen | `src/lib/nalog.ts`, `src/lib/usmeri.ts`, `src/components/shell/Cuvar.svelte` |
@@ -33,8 +33,8 @@ Diagrams: [context](../diagrams/context.md) and [containers](../diagrams/contain
 | Hosting | the static files from `npm run build` (`dist/`) on Cloudflare Pages or GitHub Pages | `astro.config.mjs`, `.github/workflows/pages.yml` |
 
 The full map of the code: [reference/codebase.md](../reference/codebase.md). The three parts that are deployed
-separately, the site, the database and the sender, each have a page under
-[reference/services/](../reference/services/site.md). The rules this shape must keep are in
+separately, the site, the database and the sender, each have their file under
+[components/](components/site.md). The rules this shape must keep are in
 [AGENTS.md](../../AGENTS.md).
 
 ## Two modes
