@@ -373,6 +373,11 @@ await cdp('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, devic
 await ev(`localStorage.setItem('coparenting.kalendar.prikaz', 'nedelja')`);
 await idi(`${BASE}/kalendar/`);
 await cekajTekst('3 dana');
+// Trening je utorkom i četvrtkom: u petak i subotu ga nema u tri dana od danas, pa idemo na sledeća tri.
+if (!(await ev(`[...document.querySelectorAll('button.blok')].some(b => b.innerText.includes('Fudbal'))`))) {
+  await ev(`document.querySelector('button[aria-label="Napred"]').click()`);
+  await spavaj(150);
+}
 const blokPrst = await naBlok('Fudbal');
 await prevuciPrstom(blokPrst, { x: blokPrst.x, y: blokPrst.y + 46 });
 await cekajTekst('Pomeri: Fudbal');
