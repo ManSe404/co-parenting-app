@@ -26,7 +26,7 @@ Diagrams: [context](../diagrams/context.md) and [containers](../diagrams/contain
 | Screens | Svelte 5 components | `src/components/` |
 | Rules | pure TypeScript rules for items, calendar, activities, record, documents and profiles, unit-tested; the database repeats them | `src/lib/domen.ts`, `kalendar.ts`, `dogadjaji.ts`, `karton.ts`, `dokumenti.ts`, `profil.ts` |
 | Data source | one interface (`Izvor`) with two implementations: demo data in the browser, or the database | `src/lib/izvor.ts`, `src/lib/mock/`, `src/lib/izvor-supabase.ts`, `dokumenti-izvor.ts`, `profil-izvor.ts` |
-| Accounts | sign-in, MFA, family space and invitation; the guard that sends a visitor to the right screen | `src/lib/nalog.ts`, `src/lib/usmeri.ts`, `src/components/Cuvar.svelte` |
+| Accounts | sign-in, MFA, family space and invitation; the guard that sends a visitor to the right screen | `src/lib/nalog.ts`, `src/lib/usmeri.ts`, `src/components/shell/Cuvar.svelte` |
 | Database | schema, row-level security, `security definer` functions, triggers, the Realtime publication, schedules | `supabase/migrations/` |
 | Storage | the private bucket `dokumenti` and its policies | `supabase/migrations/20261104020000_dokumenti.sql` and later |
 | Sender | the Edge Function `obavestenja` (Deno, no npm SDK) | `supabase/functions/obavestenja/` |

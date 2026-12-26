@@ -1,6 +1,6 @@
 # Calendar
 
-Who the child is with, and the child's activities (`src/components/Kalendar.svelte`; the rules in
+Who the child is with, and the child's activities (`src/components/calendar/Kalendar.svelte`; the rules in
 `src/lib/kalendar.ts` and `src/lib/dogadjaji.ts`).
 
 ## Stays
