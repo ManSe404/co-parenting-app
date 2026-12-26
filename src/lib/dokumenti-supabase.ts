@@ -20,7 +20,7 @@ import {
 } from './dokumenti';
 import type { DokumentiIzvor } from './dokumenti-izvor';
 import { poruka } from './nalog';
-import { supabase } from './supabase';
+import { type ArgumentiFunkcije, type Funkcije, type ImeFunkcije, supabase } from './supabase';
 
 const KANTA = 'dokumenti';
 const TRAJANJE = 600;
@@ -93,8 +93,9 @@ export function napraviDokumenteUBazi(): DokumentiIzvor {
     };
   }
 
-  async function rpc(ime: string, args: Record<string, unknown>): Promise<void> {
-    const { error } = await sb.rpc(ime, args);
+  async function rpc<F extends ImeFunkcije>(ime: F, args: ArgumentiFunkcije<F>): Promise<void> {
+    // The cast only undoes the widening that ArgumentiFunkcije documents.
+    const { error } = await sb.rpc(ime, args as Funkcije[F]['Args']);
     if (error) throw greska(error);
   }
 

@@ -215,7 +215,9 @@ export interface Pozivnica {
 }
 
 export async function napraviPozivnicu(email: string | null): Promise<Pozivnica> {
-  const { data, error } = await supabase().rpc('napravi_pozivnicu', { p_email: email || null });
+  // The SQL argument is `text default null` and the call sends null for "no e-mail"; the generated
+  // type knows only `string | undefined`, hence the cast. The value sent is unchanged.
+  const { data, error } = await supabase().rpc('napravi_pozivnicu', { p_email: (email || null) as string | undefined });
   if (error) throw new Error(poruka(error));
   const red = (data as { token: string; istice: string }[])[0];
   return { link: adresa(`/poziv/?t=${red.token}`), istice: red.istice };
