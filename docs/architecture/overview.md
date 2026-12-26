@@ -86,7 +86,8 @@ applied in order and never changed once applied; a change adds a new migration (
   sub-path (a GitHub Pages project site) or at the root (Cloudflare Pages, local). GitHub Pages deploys through
   `.github/workflows/pages.yml` on a push to `main`, only when the repository variable `OBJAVI_PAGES` is `da`.
 - **The database.** Migrations reach a hosted project through the Supabase GitHub integration on a push to
-  `main`, or by hand with `npx supabase db push` (`supabase/README.md`). No workflow runs the tests first.
+  `main`, or by hand with `npx supabase db push` (`supabase/README.md`). The `checks` workflow applies them to a
+  fresh local database and runs the pgTAP tests on every pull request, before the merge.
 - **The sender.** `npx supabase functions deploy obavestenja`, with its secrets and the schedule's Vault entries
   (`supabase/functions/obavestenja/README.md`).
 

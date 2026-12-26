@@ -4,8 +4,9 @@
 
 ```bash
 npm test             # the app's rules (Vitest, src/lib/*.test.ts)
-npm run check        # astro check and svelte-check, no errors and no warnings
+npm run check        # astro check and svelte-check, no errors and no warnings (npm run lint runs the same)
 npm run test:baza    # the database's rules (pgTAP, supabase/tests); needs npm run baza
+npm run types:baza   # regenerate src/lib/generated/database.types.ts after a migration; needs npm run baza
 npm run smoke        # the demo in headless Chrome: items, board, calendar, record, documents, profile; needs npm run dev
 npm run smoke:nalog  # two real accounts in separate browsers; needs npm run baza and npm run dev:baza
 npm run build        # the static site in dist/
@@ -17,10 +18,18 @@ them as `BASE_URL=http://localhost:8040 npm run smoke` ([configuration](../refer
 
 CI (`.github/workflows/checks.yml`, the job `checks`) runs `npm test`, `npm run check`, `npm run build` and
 `npm run smoke` against the built demo (served by `astro preview`) on every pull request and on `main`; the branch
-ruleset requires it before a merge. It needs no Supabase and no secret. `npm run test:baza` and
-`npm run smoke:nalog` need the local database and run only by hand: a merge to `main` also applies new migrations
-to the hosted project through the Supabase GitHub integration, so run `npm run test:baza` before merging a
-migration. There is no lint step; `npm run check` fails on any warning.
+ruleset requires it before a merge. The same job then starts a local Supabase in Docker (`npm run baza`), which
+applies every migration to an empty database, runs the pgTAP tests (`npm run test:baza`) and compares the generated
+types with the schema (`npm run types:baza:check`): a merge to `main` applies new migrations to the hosted project
+through the Supabase GitHub integration, so they are tested before it. Nothing in CI needs a hosted project or a
+secret. `npm run smoke:nalog` runs only by hand. No separate linter is configured: `npm run lint` runs
+`npm run check`, which fails on any warning.
+
+The same verbs exist as `make` targets (`make help`): `install`, `dev`, `lint`, `typecheck`, `test`, `build`,
+`smoke`, `test-db`, `check`, and `docs` and `docs-check` for the project notebook `docs/index.html`.
+
+`.env.example` lists the two public build settings, and `supabase/.env.example` the values the local Supabase
+reads; both hold placeholders only.
 
 The local database has no Realtime service, so live updates are covered by reading the policies and by the RLS
 tests, not by a live run.

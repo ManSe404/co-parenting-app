@@ -1,3 +1,76 @@
+---
+version: "0.1.0"
+date: "2026-12-26"
+outcome:
+  id: "CPA-OUT-1"
+  text: "Two separated parents decide about their child in one place, and neither can change alone what concerns both."
+problems:
+  - id: "CPA-PR-1"
+    kind: problem
+    text: "In a chat, decisions about the child get lost and one parent can change a plan alone."
+    evidence: "docs/product/vision.md, one family's case; no number is recorded"
+  - id: "CPA-PR-2"
+    kind: problem
+    text: "The standing facts about the child and the documents both parents need are not in one place."
+    evidence: "docs/product/vision.md"
+  - id: "CPA-PR-3"
+    kind: opportunity
+    text: "Such a place can run on a static host and a free Supabase project, and any family can run its own copy."
+    evidence: "docs/roadmap.md, Goal; docs/operations/deployment.md"
+quality_goals:
+  - id: "CPA-QG-1"
+    name: "The consent rules hold against a changed client"
+    target: "no table has a write policy for clients; every write is a security definer function that checks the caller"
+    scenario: "a parent calls the API directly to write the calendar without the other parent"
+    today: "held by the pgTAP tests in supabase/tests, run by CI on every pull request"
+    status: met
+  - id: "CPA-QG-2"
+    name: "One family's data is read only by its two parents"
+    target: "row-level security on every table, and aal2 when MFA is on"
+    scenario: "a signed-in outsider selects another family's rows"
+    today: "held by the pgTAP tests in supabase/tests"
+    status: met
+  - id: "CPA-QG-3"
+    name: "No secret and no real person's data in the repository or the build"
+    target: "the browser gets only the publishable key; demo data uses a neutral child"
+    scenario: "a contributor adds a key or a real name to the code"
+    today: "a rule in AGENTS.md; no automatic check"
+    status: not measured
+constraints:
+  - id: "CPA-CON-1"
+    text: "No server of our own: static files, Supabase, one Edge Function."
+  - id: "CPA-CON-2"
+    text: "Free to run: a static host and a free Supabase project."
+  - id: "CPA-CON-3"
+    text: "Public code; a merge to main applies the migrations to the hosted project."
+non_goals: ["a chat", "a server application", "several children or households", "parents in different time zones", "a ledger of shared expenses", "a backup", "an app installed on the phone"]
+open_questions:
+  - id: "CPA-OQ-1"
+    text: "No number and no outside source backs the problem beyond one family's case."
+    owner: "Stefan"
+  - id: "CPA-OQ-2"
+    text: "Which host serves the owner's copy is not recorded in the repository."
+    owner: "Stefan"
+  - id: "CPA-OQ-3"
+    text: "The rules live twice, in src/lib and in the database, and nothing checks that the two agree."
+    owner: "Stefan"
+solutions:
+  - problem: "CPA-PR-1"
+    name: "Every change that concerns both parents is a request the other parent accepts, enforced by database functions"
+    status: confirmed
+    components: ["site", "database"]
+    decisions: []
+  - problem: "CPA-PR-2"
+    name: "The child's record with a change log, and a private store for documents"
+    status: confirmed
+    components: ["site", "database", "storage"]
+    decisions: []
+  - problem: "CPA-PR-1"
+    name: "E-mail notifications and live updates, so the other parent learns of a request"
+    status: confirmed
+    components: ["sender", "realtime", "resend"]
+    decisions: []
+---
 # Vision
 
 ## The problem or opportunity

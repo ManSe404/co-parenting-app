@@ -1,8 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { novaLozinka, poruka, prijavaGoogle, prijavaLozinkom, registracija, zaboravljenaLozinka } from '../lib/nalog';
+  import { imaSesiju, novaLozinka, poruka, prijavaGoogle, prijavaLozinkom, registracija, zaboravljenaLozinka } from '../lib/nalog';
   import { putanja } from '../lib/putanje';
-  import { supabase } from '../lib/supabase';
   import { daljeIzUrl, posleUlaska } from '../lib/usmeri';
 
   type Rezim = 'prijava' | 'registracija' | 'zaboravljena' | 'nova-lozinka';
@@ -24,8 +23,7 @@
     // Coming back from Google or from the confirmation e-mail: the session is
     // picked up from the URL; then go on.
     try {
-      const { data } = await supabase().auth.getSession();
-      if (data.session && rezim !== 'nova-lozinka') {
+      if ((await imaSesiju()) && rezim !== 'nova-lozinka') {
         await posleUlaska(dalje);
         return;
       }
