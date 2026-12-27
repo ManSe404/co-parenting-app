@@ -1,15 +1,10 @@
 ---
 disagreements:
-  - what: "The parts are described twice"
-    a: "reference/services/ holds one page for the site, the database and the sender"
-    b: "architecture/components/ holds one file per part, the notebook's source"
+  - what: "Database rows"
+    a: "src/lib/supabase.ts creates the client with the generated database types, so table names, function names and arguments are checked"
+    b: "the data source still maps the rows it reads to the app's types by hand, column by column"
     kind: lags the code
-    action: "merge reference/services/ into the component files once the owner agrees to remove it"
-  - what: "Database types"
-    a: "src/lib/generated/database.types.ts is generated from the schema and checked by CI"
-    b: "src/lib/supabase.ts creates an untyped client, and the data source casts every column by hand"
-    kind: lags the code
-    action: "roadmap, structural work 4: use the generated types in createClient"
+    action: "roadmap, structural work 4: map the rows from the generated Row types"
 ---
 # Risks
 

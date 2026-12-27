@@ -1,6 +1,6 @@
 # Home
 
-The first screen after sign-in (`src/components/Pocetna.svelte`; the rules in `napraviPregled`,
+The first screen after sign-in (`src/components/home/Pocetna.svelte`; the rules in `napraviPregled`,
 `src/lib/domen.ts`).
 
 - **Urgent and important** at the top. An item is urgent when it carries the Hitno flag, or when it is not

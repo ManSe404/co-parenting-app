@@ -1,6 +1,6 @@
 # Record
 
-The child's record (karton): standing facts both parents need at hand (`src/components/Karton.svelte`; the rules
+The child's record (karton): standing facts both parents need at hand (`src/components/record/Karton.svelte`; the rules
 in `src/lib/karton.ts`).
 
 - Groups of single fields: basic facts (osnovno), school (skola), health (zdravlje), measures and sizes (mere).

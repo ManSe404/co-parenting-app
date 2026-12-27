@@ -36,7 +36,7 @@ Supabase project. Start at [docs/README.md](docs/README.md); how to work on the 
 
 ## Checks
 
-CI runs `npm test`, `npm run check`, `npm run build`, `npm run smoke` against the built demo, and, on a fresh
+CI runs `npm run lint` (ESLint), `npm test`, `npm run check`, `npm run build`, `npm run smoke` against the built demo, and, on a fresh
 local Supabase, every migration, `npm run test:baza` and `npm run types:baza:check`, on every pull request; the job
 `checks` is required before a merge. The same verbs as `make` targets: `make help`. After a change under `docs/`
 run `make docs`: it redraws the notebook `docs/index.html`, which is never edited by hand.

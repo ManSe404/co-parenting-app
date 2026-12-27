@@ -5,6 +5,8 @@
  * rest must resolve to this same origin.
  */
 export function bezbednoDalje(d: string | null | undefined): string {
+  // Control characters are what this refuses, so the pattern has to name them.
+  // eslint-disable-next-line no-control-regex
   if (!d || !d.startsWith('/') || /[\u0000-\u001f\u007f\\]/.test(d)) return '/';
   try {
     const u = new URL(d, 'https://ova.aplikacija');

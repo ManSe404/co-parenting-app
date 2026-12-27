@@ -1,6 +1,6 @@
 # Documents
 
-Certificates, medical findings, receipts and scans about the child (`src/components/Dokumenti.svelte`; the rules
+Certificates, medical findings, receipts and scans about the child (`src/components/documents/Dokumenti.svelte`; the rules
 in `src/lib/dokumenti.ts`).
 
 - Either parent adds a document: on a phone by taking a photo or picking a file, on a computer also by dragging

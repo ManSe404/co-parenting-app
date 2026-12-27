@@ -1,4 +1,4 @@
-# Runs on every pull request and on main: the app's rules (Vitest), astro check and
+# Runs on every pull request and on main: ESLint, the app's rules (Vitest), astro check and
 # svelte-check with no warnings, the static build, the demo smoke test in headless
 # Chrome against that build, and the database's rules: every migration applied to a
 # fresh local Supabase in Docker, the pgTAP tests, and the generated database types
@@ -34,6 +34,9 @@ jobs:
 
       - name: Install, exactly as locked
         run: npm ci
+
+      - name: Lint (ESLint)
+        run: npm run lint
 
       - name: Test (Vitest)
         run: npm test

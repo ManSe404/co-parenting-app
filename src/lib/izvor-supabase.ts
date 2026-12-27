@@ -15,7 +15,7 @@ import { type GrupaKartona, type IzmenaKartona, type UnosKartona, sacuvajUnos, s
 import { poruka } from './nalog';
 import { OBLASTI, RODITELJI } from './osnova';
 import { type RasporedCasova, sazetakRasporeda } from './raspored-casova';
-import { supabase } from './supabase';
+import { type ArgumentiFunkcije, type Funkcije, type ImeFunkcije, type ImeTabele, supabase } from './supabase';
 import type { OblastKljuc, Podaci, Roditelj, Stanje, Stavka, Unos, VrstaUnosa } from './tipovi';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 
@@ -66,15 +66,16 @@ async function videoOd(korisnik: string): Promise<string | null> {
 export function napraviSupabaseIzvor(): Izvor {
   const sb = supabase();
 
-  async function rpc<T = unknown>(ime: string, args: Record<string, unknown>): Promise<T> {
-    const { data, error } = await sb.rpc(ime, args);
+  async function rpc<T = unknown, F extends ImeFunkcije = ImeFunkcije>(ime: F, args: ArgumentiFunkcije<F>): Promise<T> {
+    // The cast only undoes the widening that ArgumentiFunkcije documents.
+    const { data, error } = await sb.rpc(ime, args as Funkcije[F]['Args']);
     if (error) throw greska(error);
     return data as T;
   }
 
   // PostgREST returns at most max_rows (1000, supabase/config.toml and the
   // hosted default) rows per request; read in pages so nothing is cut off.
-  async function sve(tabela: string, poredak?: string): Promise<Red[]> {
+  async function sve(tabela: ImeTabele, poredak?: string): Promise<Red[]> {
     const svi: Red[] = [];
     for (let od = 0; ; od += STRANA) {
       const upit = sb.from(tabela).select('*');
